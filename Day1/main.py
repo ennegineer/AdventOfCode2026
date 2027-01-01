@@ -31,10 +31,12 @@ def find_occurrences(data):
         # print(ID_occurrences)
 
     top_occurrences = sorted(ID_occurrences, key=ID_occurrences.get, reverse=True)[:3]
-    print(f"Top occurrences: {top_occurrences}")
+    least_occurrences = sorted(ID_occurrences, key=ID_occurrences.get)[:3]
+    print(f"Top occurrences: {top_occurrences} /n Least occurring: {least_occurrences}")
 
     solution = [int(x) for x in top_occurrences]
-    print(math.prod(solution))
+    part_two = [int(x) for x in least_occurrences]
+    print(math.prod(part_two))
 
 find_occurrences(data)
         
