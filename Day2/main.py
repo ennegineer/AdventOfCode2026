@@ -77,6 +77,20 @@ def calculating_distance(data):
         total_distance += waypoint_distances[starting_point].get(set_next)
         print(total_distance)
 
-calculating_distance(data)
+# calculating_distance(data)
 
-#3405 is too low 
+# Part 2
+# Need to reorganize the robot's program so that it travels the max possible distance. 
+# Since we start with r, and the furthest point from any point is the same letter, we can try sorting the list with r values first.
+# Optimal order would be RVBGYO
+
+## Sort the input data, then re-run the function from part 1.
+
+sort_order = 'rvbgyo'
+order_map = {x: i for i, x in enumerate(sort_order)}
+sorted_order = sorted(data, key=lambda x: order_map.get(x, float('inf')))
+new_program = "".join(sorted_order)
+
+print(new_program)
+
+calculating_distance(new_program)
